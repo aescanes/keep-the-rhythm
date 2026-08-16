@@ -11,7 +11,11 @@ import { getCurrentTimeKey } from "@/utils/dateUtils";
 import { floorMomentToFive } from "@/utils/dateUtils";
 import { moment as _moment } from "obsidian";
 import { emit } from "process";
-import { getExistingOrCreateNewEntry, sumBothTimeEntries } from "@/utils/utils";
+import {
+  getExistingOrCreateNewEntry,
+  getSidebarDirectoryFilter,
+  sumBothTimeEntries,
+} from "@/utils/utils";
 import { launchGlobalConfetti } from "@/ui/confetti";
 
 const moment = _moment as unknown as typeof _moment.default;
@@ -217,6 +221,8 @@ async function checkStreak() {
   const writtenToday = await getCurrentCount(
     Unit.WORD,
     TargetCount.CURRENT_DAY,
+    undefined,
+    getSidebarDirectoryFilter(),
   );
 
   const goal = state.plugin.data?.settings?.dailyWritingGoal || 500;
