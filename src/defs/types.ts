@@ -92,6 +92,7 @@ export interface Settings {
 			showSlots: boolean;
 			showHeatmap: boolean;
 			showEntries: boolean;
+			showGoalWidget: boolean;
 		};
 		slots: SlotConfig[];
 		directoryFilters: DirectoryFilterSettings;
@@ -187,6 +188,7 @@ export const DEFAULT_SETTINGS: Settings = {
 			showSlots: true,
 			showEntries: true,
 			showHeatmap: true,
+			showGoalWidget: true,
 		},
 		directoryFilters: {
 			include: "",

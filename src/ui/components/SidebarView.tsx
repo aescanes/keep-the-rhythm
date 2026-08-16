@@ -8,6 +8,7 @@ import { EVENTS, state } from "@/core/pluginState";
 import { Entries } from "./Entries";
 import { getSidebarDirectoryFilter } from "@/utils/utils";
 import { DirectoryFilterInfo } from "./DirectoryFilterInfo";
+import { GoalWidget } from "./GoalWidget";
 
 interface KTRView {
   data?: PluginData;
@@ -36,6 +37,11 @@ export const KTRView = ({ plugin }: KTRView) => {
     () => getSidebarDirectoryFilter(),
   );
 
+  // Falls back to visible for configs saved before this setting existed.
+  const [showGoalWidget, setShowGoalWidget] = useState(
+    plugin.data.settings.sidebarConfig.visibility.showGoalWidget !== false,
+  );
+
   const updateData = () => {
     setHeatmapConfigState(plugin.data.settings.heatmapConfig);
 
@@ -45,6 +51,9 @@ export const KTRView = ({ plugin }: KTRView) => {
     setShowEntries(plugin.data.settings.sidebarConfig.visibility.showEntries);
     setShowSlots(plugin.data.settings.sidebarConfig.visibility.showSlots);
     setDirectoryFilter(getSidebarDirectoryFilter());
+    setShowGoalWidget(
+      plugin.data.settings.sidebarConfig.visibility.showGoalWidget !== false,
+    );
   };
 
   useEffect(() => {
@@ -65,6 +74,7 @@ export const KTRView = ({ plugin }: KTRView) => {
     >
       <KeyProvider>
         <DirectoryFilterInfo directoryFilter={directoryFilter} />
+        {showGoalWidget && <GoalWidget directoryFilter={directoryFilter} />}
         {showSlots && (
           <SlotWrapper slots={slots} directoryFilter={directoryFilter} />
         )}
