@@ -70,6 +70,7 @@ export interface Settings {
 	startOfTheWeek: "MONDAY" | "SUNDAY"; // not used yet, should be used to offset start of the week calculations and heatmap
 	heatmapConfig: HeatmapConfig;
 	heatmapNavigation: boolean;
+	preventNegativeCounts: boolean; // when true, floors each file's daily word/char total at 0 before it's added to any stat, so net deletions never show or count as negative progress
 
 	backupConfig: {
 		enabled: boolean;
@@ -142,6 +143,7 @@ export const DEFAULT_SETTINGS: Settings = {
 	dailyWritingGoal: 500,
 	startOfTheWeek: "SUNDAY",
 	heatmapNavigation: true,
+	preventNegativeCounts: false,
 	heatmapConfig: {
 		roundCells: true,
 		hideMonthLabels: false,

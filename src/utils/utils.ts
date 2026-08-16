@@ -160,6 +160,10 @@ export function sumTimeEntries(
 			break;
 	}
 
+	if (state.plugin?.data?.settings?.preventNegativeCounts) {
+		total = Math.max(0, total);
+	}
+
 	return total;
 }
 

@@ -176,19 +176,26 @@ export function sumLast24Hours(
 	now: Date = new Date(),
 ): number {
 	const cutoff = moment(now).subtract(24, "hours");
+	const preventNegativeCounts =
+		state.plugin?.data?.settings?.preventNegativeCounts;
 
 	let total = 0;
 
 	for (const activity of activities) {
 		if (!activity.changes) continue;
 
+		let activityTotal = 0;
 		for (const entry of activity.changes) {
 			const fullDateTime = moment(`${activity.date}T${entry.timeKey}`);
 
 			if (fullDateTime.isValid() && fullDateTime.isAfter(cutoff)) {
-				total += unit === Unit.WORD ? entry.w : entry.c;
+				activityTotal += unit === Unit.WORD ? entry.w : entry.c;
 			}
 		}
+
+		total += preventNegativeCounts
+			? Math.max(0, activityTotal)
+			: activityTotal;
 	}
 
 	return total;

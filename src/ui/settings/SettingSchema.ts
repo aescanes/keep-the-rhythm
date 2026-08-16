@@ -36,6 +36,13 @@ export const SETTINGS_SCHEMA: SettingsSchema = {
           description: "Amount of words you intend to write on a day.",
           placeholder: "500",
         },
+        {
+          key: "preventNegativeCounts",
+          type: "toggle",
+          title: "Prevent Negative Word Counts",
+          description:
+            "If deleting text removes more words than you've added, don't let it count as negative progress. Each file's daily total is floored at 0 before being added to your stats (This Week, heatmap, etc).",
+        },
       ],
     },
     {
